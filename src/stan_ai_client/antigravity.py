@@ -129,7 +129,7 @@ class AntigravityClient:
         self,
         *,
         executable: str = "agy",
-        default_model: str | None = "gemini-4-argon",
+        default_model: str | None = "gemini-4-neon",
         default_effort: AntigravityEffort | None = "high",
         default_permission_mode: AntigravityPermissionMode = "bypassPermissions",
         default_timeout_seconds: float = 120.0,

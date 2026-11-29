@@ -166,7 +166,7 @@ def flag_value(argv: tuple[str, ...], flag: str) -> str:
 def test_defaults_match_the_package_automation_preferences() -> None:
     client = AntigravityClient()
     assert client.executable == "agy"
-    assert client.default_model == "gemini-4-argon"
+    assert client.default_model == "gemini-4-neon"
     assert client.default_effort == "high"
     assert client.default_permission_mode == "bypassPermissions"
     assert client.default_timeout_seconds == 120.0
@@ -182,7 +182,7 @@ def test_default_call_sends_prompt_as_stream_json_on_stdin(mock_exec: Mock) -> N
     assert prepared.argv == (
         "agy",
         "--model",
-        "gemini-4-argon",
+        "gemini-4-neon",
         "--effort",
         "high",
         "--dangerously-skip-permissions",
@@ -817,8 +817,8 @@ def test_zero_exit_runs_that_ended_early_are_process_errors(
 @patch("stan_ai_client.antigravity.execute_command")
 def test_startup_error_envelope_becomes_a_process_error(mock_exec: Mock) -> None:
     message = (
-        'invalid model selection (--model "gemini-4-argon" --effort "max"): '
-        'gemini-4-argon has no "max" effort (available: low, medium, high)'
+        'invalid model selection (--model "gemini-4-neon" --effort "max"): '
+        'gemini-4-neon has no "max" effort (available: low, medium, high, xhigh)'
     )
     mock_exec.return_value = completed(
         stream(

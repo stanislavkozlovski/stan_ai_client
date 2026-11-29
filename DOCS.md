@@ -210,7 +210,7 @@ class AntigravityClient:
         self,
         *,
         executable: str = "agy",
-        default_model: str | None = "gemini-4-argon",
+        default_model: str | None = "gemini-4-neon",
         default_effort: AntigravityEffort | None = "high",
         default_permission_mode: AntigravityPermissionMode = "bypassPermissions",
         default_timeout_seconds: float = 120.0,
@@ -474,8 +474,8 @@ class AntigravityRunOptions:
 Important mappings:
 
 - `cwd`: subprocess working directory (agy's workspace)
-- `model`: `--model`; base names such as `gemini-4-argon` or `claude-opus-5-5`
-  combine with `effort`, while variant slugs such as `gemini-4-argon-high`
+- `model`: `--model`; base names such as `gemini-4-neon` or `claude-opus-5-5`
+  combine with `effort`, while variant slugs such as `gemini-4-neon-high`
   conflict with a different `effort`
 - `effort`: `--effort`
 - `input_mode="stdin"` (default): prompt as one stream-json stdin message
