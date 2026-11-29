@@ -80,7 +80,7 @@ ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
 CodexReasoningEffort = Literal[
     "minimal", "low", "medium", "high", "xhigh", "max"
 ]
-GrokEffort = Literal["low", "medium", "high", "xhigh", "max"]
+GrokEffort = Literal["low", "medium", "high", "xhigh"]
 AntigravityEffort = Literal["low", "medium", "high", "xhigh", "max"]
 ```
 
@@ -410,7 +410,9 @@ Important mappings:
 
 - `cwd`: subprocess working directory
 - `model`: `--model`
-- `effort`: `--effort`
+- `effort`: `--effort`. Grok 4.5 accepts `low`, `medium` and `high`. Grok 4.6,
+  4.7 and 4.7 Build Fast also accept `xhigh`. An unsupported effort for these
+  models raises `ValueError` before launch. The CLI validates custom model IDs.
 - `permission_mode`: `--permission-mode`
 - `session_id`: `--session-id <session_id>`
 - `continue_last_session`: `--continue`
