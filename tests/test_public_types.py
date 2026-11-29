@@ -60,8 +60,9 @@ def test_provider_specific_effort_types_are_public() -> None:
         "high",
         "xhigh",
         "max",
+        "ultra",
     )
-    assert get_args(GrokEffort) == ("low", "medium", "high", "xhigh", "max")
+    assert get_args(GrokEffort) == ("low", "medium", "high", "xhigh")
 
 
 def test_legacy_effort_aliases_remain_compatible() -> None:

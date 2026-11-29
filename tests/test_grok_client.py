@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any
+from typing import Any, cast
 from unittest.mock import Mock, patch
 
 import pytest
@@ -61,16 +61,28 @@ def test_run_text_success(mock_exec: Mock) -> None:
     assert "--effort" not in argv
 
 
+@pytest.mark.parametrize("model", ["grok-4.6", "grok-4.7", "grok-4.7-build-fast", "custom-model"])
 @patch("stan_ai_client.grok.execute_command")
-def test_run_text_passes_xhigh_effort(mock_exec: Mock) -> None:
+def test_run_text_passes_xhigh_effort(mock_exec: Mock, model: str) -> None:
     mock_exec.return_value.stdout = "ok\n"
     mock_exec.return_value.stderr = ""
     mock_exec.return_value.returncode = 0
 
-    GrokClient().run_text("hello", options=GrokRunOptions(effort="xhigh"))
+    GrokClient().run_text("hello", options=GrokRunOptions(model=model, effort="xhigh"))
 
     argv = mock_exec.call_args[0][0].argv
     assert argv[argv.index("--effort") + 1] == "xhigh"
+
+
+@pytest.mark.parametrize("model,effort", [("grok-4.5", "xhigh"), ("grok-4.7", "max")])
+@patch("stan_ai_client.grok.execute_command")
+def test_invalid_effective_effort_fails_before_launch(
+    mock_exec: Mock, model: str, effort: str
+) -> None:
+    client = GrokClient(default_options=GrokRunOptions(effort=cast(Any, effort)))
+    with pytest.raises(ValueError, match=f"does not support effort '{effort}'"):
+        client.run_json("hello", options=GrokRunOptions(model=model))
+    mock_exec.assert_not_called()
 
 
 @patch("stan_ai_client.grok.execute_command")

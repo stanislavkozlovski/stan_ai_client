@@ -78,9 +78,9 @@ that values can be exchanged across CLIs:
 ```python
 ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
 CodexReasoningEffort = Literal[
-    "minimal", "low", "medium", "high", "xhigh", "max"
+    "minimal", "low", "medium", "high", "xhigh", "max", "ultra"
 ]
-GrokEffort = Literal["low", "medium", "high", "xhigh", "max"]
+GrokEffort = Literal["low", "medium", "high", "xhigh"]
 AntigravityEffort = Literal["low", "medium", "high", "xhigh", "max"]
 ```
 
@@ -140,7 +140,7 @@ class CodexClient:
         self,
         *,
         executable: str = "codex",
-        default_model: str = "gpt-6.1-sol",
+        default_model: str = "gpt-6.2-sol",
         default_reasoning_effort: CodexReasoningEffort = "max",
         default_permission_mode: Literal[
             "default", "bypassPermissions", "auto"
@@ -372,7 +372,8 @@ Important mappings:
 - `ignore_user_config`: `--ignore-user-config`
 - `ignore_rules`: `--ignore-rules`
 - `profile`: `--profile`
-- `config_overrides`: repeated `-c <override>`
+- `config_overrides`: repeated `-c <override>`. On GPT-6.2 Sol, use
+  `config_overrides=('service_tier="ultrafast"',)` to select Ultrafast.
 - `extra_args`: escape hatch for unsupported `codex exec` flags
 - `resume_extra_args`: escape hatch for unsupported `codex exec resume` flags
 
@@ -410,7 +411,9 @@ Important mappings:
 
 - `cwd`: subprocess working directory
 - `model`: `--model`
-- `effort`: `--effort`
+- `effort`: `--effort`. Grok 4.5 accepts `low`, `medium` and `high`. Grok 4.6,
+  4.7 and 4.7 Build Fast also accept `xhigh`. An unsupported effort for these
+  models raises `ValueError` before launch. The CLI validates custom model IDs.
 - `permission_mode`: `--permission-mode`
 - `session_id`: `--session-id <session_id>`
 - `continue_last_session`: `--continue`

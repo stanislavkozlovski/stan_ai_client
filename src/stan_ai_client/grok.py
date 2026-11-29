@@ -8,7 +8,7 @@ import time
 from dataclasses import dataclass, replace
 from pathlib import Path
 from subprocess import CompletedProcess, TimeoutExpired
-from typing import Any, Callable, Mapping, NoReturn, TypeVar, overload
+from typing import Any, Callable, Mapping, NoReturn, TypeVar, get_args, overload
 from urllib.parse import unquote
 
 from jsonschema.exceptions import ValidationError
@@ -68,6 +68,13 @@ REDACTED_ARG_FLAGS = {
 }
 JSON_SCHEMA_ARG_FLAG = "--json-schema"
 PROMPT_FILE_THRESHOLD = 4096
+GROK_EFFORTS = get_args(GrokEffort)
+MODEL_EFFORTS = {
+    "grok-4.5": ("low", "medium", "high"),
+    "grok-4.6": GROK_EFFORTS,
+    "grok-4.7": GROK_EFFORTS,
+    "grok-4.7-build-fast": GROK_EFFORTS,
+}
 TRun = TypeVar("TRun")
 TStructured = TypeVar("TStructured")
 
@@ -948,6 +955,11 @@ class GrokClient:
         effort = first_set(override.effort, default.effort)
         if effort is None:
             effort = self.default_effort
+        allowed_efforts = MODEL_EFFORTS.get(model)
+        if effort is not None and allowed_efforts is not None and effort not in allowed_efforts:
+            raise ValueError(
+                f"{model} does not support effort {effort!r}. Choose {', '.join(allowed_efforts)}."
+            )
         return ResolvedGrokRunOptions(
             cwd=first_set(override.cwd, default.cwd),
             model=model,
