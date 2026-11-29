@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Generic, Literal, Mapping, TypeVar
 
 ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
-CodexReasoningEffort = Literal["minimal", "low", "medium", "high", "xhigh", "max"]
+CodexReasoningEffort = Literal["minimal", "low", "medium", "high", "xhigh", "max", "ultra"]
 GrokEffort = Literal["low", "medium", "high", "xhigh", "max"]
 AntigravityEffort = Literal["low", "medium", "high", "xhigh", "max"]
 
