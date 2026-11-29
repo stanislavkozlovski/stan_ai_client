@@ -244,7 +244,7 @@ Structured Codex runs may also resume existing sessions with `session_id` or
 ```python
 from stan_ai_client import GrokClient, GrokRunOptions, StructuredSchema
 
-client = GrokClient()  # every run uses grok-4.5
+client = GrokClient()  # every run uses grok-4.7
 
 result = client.run_text("Reply with the single word: ok")
 print(result.text)

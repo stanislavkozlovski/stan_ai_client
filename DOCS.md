@@ -80,14 +80,14 @@ ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
 CodexReasoningEffort = Literal[
     "minimal", "low", "medium", "high", "xhigh", "max", "ultra"
 ]
-GrokEffort = Literal["low", "medium", "high"]
+GrokEffort = Literal["low", "medium", "high", "xhigh"]
 AntigravityEffort = Literal["low", "medium", "high", "xhigh", "max"]
 ```
 
 These types are exported from `stan_ai_client`. The generic `Effort` and
 `ReasoningEffort` names remain available from `stan_ai_client.types` for
 backward compatibility, but new code should use the provider-specific names.
-GrokClient accepts `low`, `medium`, and `high` for `grok-4.5`. Antigravity validates
+GrokClient accepts `low`, `medium`, `high`, and `xhigh` for `grok-4.7`. Antigravity validates
 effort per model: agy 1.4.12 models accept `low`, `medium`, and `high`
 (`gpt-oss-120b` only `medium`), and agy exits 1 for any other combination.
 
@@ -186,7 +186,7 @@ class GrokClient:
         self,
         *,
         executable: str = "grok",
-        default_model: str = "grok-4.5",
+        default_model: str = "grok-4.7",
         default_effort: GrokEffort | None = None,
         default_timeout_seconds: float = 120.0,
         default_options: GrokRunOptions | None = None,
@@ -195,7 +195,7 @@ class GrokClient:
     ) -> None: ...
 ```
 
-GrokClient drives `grok --no-auto-update -p` and passes `--model grok-4.5`
+GrokClient drives `grok --no-auto-update -p` and passes `--model grok-4.7`
 for every run. An explicit request for another model raises `ValueError`
 before Grok starts. The client handles prompt delivery automatically.
 
@@ -407,8 +407,8 @@ class GrokRunOptions:
 Important mappings:
 
 - `cwd`: subprocess working directory
-- `model` accepts `grok-4.5`. Omitting it selects the same model.
-- `effort` maps to `--effort` and accepts `low`, `medium`, or `high`.
+- `model` accepts `grok-4.7`. Omitting it selects the same model.
+- `effort` maps to `--effort` and accepts `low`, `medium`, `high`, or `xhigh`.
   Omitting it leaves the effort to the Grok CLI.
 - `permission_mode`: `--permission-mode`
 - `session_id`: `--session-id <session_id>`

@@ -68,7 +68,7 @@ REDACTED_ARG_FLAGS = {
 }
 JSON_SCHEMA_ARG_FLAG = "--json-schema"
 PROMPT_FILE_THRESHOLD = 4096
-GROK_MODEL = "grok-4.5"
+GROK_MODEL = "grok-4.7"
 GROK_EFFORTS = get_args(GrokEffort)
 TRun = TypeVar("TRun")
 TStructured = TypeVar("TStructured")

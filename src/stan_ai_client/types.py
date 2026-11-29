@@ -7,7 +7,7 @@ from typing import Any, Generic, Literal, Mapping, TypeVar
 
 ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
 CodexReasoningEffort = Literal["minimal", "low", "medium", "high", "xhigh", "max", "ultra"]
-GrokEffort = Literal["low", "medium", "high"]
+GrokEffort = Literal["low", "medium", "high", "xhigh"]
 AntigravityEffort = Literal["low", "medium", "high", "xhigh", "max"]
 
 # Backward-compatible aliases. New code should use the provider-specific names.
