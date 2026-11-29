@@ -164,7 +164,7 @@ def test_codex_run_text_uses_stdin_and_default_bypass(
     assert argv[-1] == "-"
     assert recorder.calls[0]["input"] == "hello"
     assert "--dangerously-bypass-approvals-and-sandbox" in argv
-    assert argv[argv.index("--model") + 1] == "gpt-6.1-sol"
+    assert argv[argv.index("--model") + 1] == "gpt-6.2-sol"
     assert 'model_reasoning_effort="max"' in argv
 
 
@@ -323,12 +323,12 @@ def test_codex_client_init_defaults() -> None:
     client = CodexClient()
 
     assert client.executable == "codex"
-    assert client.default_model == "gpt-6.1-sol"
+    assert client.default_model == "gpt-6.2-sol"
     assert client.default_reasoning_effort == "max"
     assert client.default_timeout_seconds == 120.0
 
 
-def test_codex_run_text_can_override_default_reasoning_effort(
+def test_codex_run_text_can_select_ultra_reasoning_and_ultrafast_tier(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     recorder = RunRecorder(
@@ -337,9 +337,16 @@ def test_codex_run_text_can_override_default_reasoning_effort(
     monkeypatch.setattr("stan_ai_client.transport.subprocess.run", recorder)
 
     client = CodexClient()
-    client.run_text("hello", options=CodexRunOptions(reasoning_effort="medium"))
+    client.run_text(
+        "hello",
+        options=CodexRunOptions(
+            reasoning_effort="ultra", config_overrides=('service_tier="ultrafast"',)
+        ),
+    )
 
-    assert 'model_reasoning_effort="medium"' in recorder.calls[0]["argv"]
+    argv = recorder.calls[0]["argv"]
+    overrides = [argv[i + 1] for i, arg in enumerate(argv) if arg == "-c"]
+    assert overrides == ['model_reasoning_effort="ultra"', 'service_tier="ultrafast"']
 
 
 def test_codex_run_text_accepts_minimal_reasoning_effort(
