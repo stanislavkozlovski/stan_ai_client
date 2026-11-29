@@ -174,9 +174,11 @@ result = client.run_text("Reply with the single word: ok")
 print(result.text)
 ```
 
-`CodexClient` targets `codex exec` and defaults to `gpt-6.1-sol` with `max`
+`CodexClient` targets `codex exec` and defaults to `gpt-6.2-sol` with `max`
 reasoning effort. Override the effort through `default_reasoning_effort` or
-`CodexRunOptions(reasoning_effort="medium")`.
+`CodexRunOptions(reasoning_effort="medium")`. GPT-6.2 Sol also supports
+`reasoning_effort="ultra"` and the Ultrafast service tier. Select the tier
+with `CodexRunOptions(config_overrides=('service_tier="ultrafast"',))`.
 By default it passes
 `--dangerously-bypass-approvals-and-sandbox`, matching the current automation
 preference for this package. Use `CodexRunOptions(permission_mode="default")`
