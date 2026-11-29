@@ -22,6 +22,11 @@ def test_parse_success() -> None:
     assert payload.has_structured_output is False
 
 
+def test_parse_historical_model_name() -> None:
+    payload = parse_grok_json_payload('{"text":"hello","model":"grok-4.7-build-fast"}')
+    assert payload.extras["model"] == "grok-4.7-build-fast"
+
+
 def test_parse_structured() -> None:
     text = '{"text": "{\\"x\\":1}", "stopReason": "EndTurn", "structuredOutput": {"x": 1}}'
     payload = parse_grok_json_payload(text)

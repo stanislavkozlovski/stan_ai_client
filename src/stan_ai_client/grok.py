@@ -68,15 +68,17 @@ REDACTED_ARG_FLAGS = {
 }
 JSON_SCHEMA_ARG_FLAG = "--json-schema"
 PROMPT_FILE_THRESHOLD = 4096
+GROK_MODEL = "grok-4.5"
 GROK_EFFORTS = get_args(GrokEffort)
-MODEL_EFFORTS = {
-    "grok-4.5": ("low", "medium", "high"),
-    "grok-4.6": GROK_EFFORTS,
-    "grok-4.7": GROK_EFFORTS,
-    "grok-4.7-build-fast": GROK_EFFORTS,
-}
 TRun = TypeVar("TRun")
 TStructured = TypeVar("TStructured")
+
+
+def _validate_grok_effort(effort: str | None) -> None:
+    if effort is not None and effort not in GROK_EFFORTS:
+        raise ValueError(
+            f"{GROK_MODEL} does not support effort {effort!r}. Choose {', '.join(GROK_EFFORTS)}."
+        )
 
 
 @dataclass(frozen=True)
@@ -110,7 +112,7 @@ class GrokClient:
         self,
         *,
         executable: str = "grok",
-        default_model: str = "grok-4.7",
+        default_model: str = GROK_MODEL,
         default_effort: GrokEffort | None = None,
         default_timeout_seconds: float = 120.0,
         default_options: GrokRunOptions | None = None,
@@ -955,11 +957,24 @@ class GrokClient:
         effort = first_set(override.effort, default.effort)
         if effort is None:
             effort = self.default_effort
-        allowed_efforts = MODEL_EFFORTS.get(model)
-        if effort is not None and allowed_efforts is not None and effort not in allowed_efforts:
-            raise ValueError(
-                f"{model} does not support effort {effort!r}. Choose {', '.join(allowed_efforts)}."
-            )
+        if model != GROK_MODEL:
+            raise ValueError(f"Unsupported Grok model {model!r}. Choose {GROK_MODEL}.")
+        _validate_grok_effort(effort)
+
+        extra_args = first_set(override.extra_args, default.extra_args)
+        args = iter(extra_args or ())
+        for arg in args:
+            if arg == "--":
+                break
+            flag, equals, value = arg.partition("=")
+            # -m takes a value and can follow the CLI's valueless short flags.
+            if flag == "--model" or re.match(r"^-[chv]*m", flag):
+                raise ValueError(
+                    f"GrokClient already passes --model {GROK_MODEL}. "
+                    "Remove the model flag from GrokRunOptions.extra_args."
+                )
+            if flag in {"--effort", "--reasoning-effort"}:
+                _validate_grok_effort(value if equals else next(args, ""))
         return ResolvedGrokRunOptions(
             cwd=first_set(override.cwd, default.cwd),
             model=model,
@@ -990,7 +1005,7 @@ class GrokClient:
             system_prompt=first_set(override.system_prompt, default.system_prompt),
             add_dirs=first_set(override.add_dirs, default.add_dirs),
             max_turns=first_set(override.max_turns, default.max_turns),
-            extra_args=first_set(override.extra_args, default.extra_args),
+            extra_args=extra_args,
             env=first_set(override.env, default.env),
         )
 
