@@ -286,7 +286,7 @@ while `tools` / `excluded_tools` map to `--tools` / `--disallowed-tools`.
 ```python
 from stan_ai_client import AntigravityClient, AntigravityRunOptions, StructuredSchema
 
-client = AntigravityClient()  # gemini-4-argon, effort high, --dangerously-skip-permissions
+client = AntigravityClient()  # gemini-4-neon, effort high, --dangerously-skip-permissions
 
 result = client.run_text("Reply with the single word: ok")
 print(result.text)
